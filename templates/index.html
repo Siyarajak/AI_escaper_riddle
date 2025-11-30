@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🧩 AI Escape Room — JARVIS Solver</title>
+
+    <!-- Load CSS correctly through Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Cinematic Background Grid -->
+    <div class="grid-overlay"></div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-title">⚙ AI Escape Room — <span>JARVIS</span></div>
+        <div class="nav-subtitle">Cinematic Sci-Fi Solver</div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="card section-title">
+            <h2>🧩 Puzzle Input</h2>
+        </div>
+
+        <div class="card">
+            <textarea id="puzzle" placeholder="Paste or type your puzzle here..."></textarea>
+
+            <button id="solveBtn">⚡ Solve Puzzle</button>
+            <div id="loader" class="hidden loader">🛰 Processing sequence...</div>
+        </div>
+
+        <!-- OUTPUT SECTIONS -->
+        <div id="output" class="hidden">
+
+            <div class="card">
+                <h2>🧠 Reasoning</h2>
+                <pre id="reasoning"></pre>
+            </div>
+
+            <div class="card">
+                <h2>✔ Checking</h2>
+                <pre id="checking"></pre>
+            </div>
+
+            <div class="card final-answer-box">
+                <h2>🎯 Final Answer</h2>
+                <p id="finalAnswer"></p>
+            </div>
+
+            <div class="card">
+                <h2>📖 Explanation</h2>
+                <pre id="explanation"></pre>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Made with ⚡ for puzzle freaks — Interface: Cinematic Sci-Fi</p>
+        </footer>
+    </div>
+
+
+    <!-- JS LOGIC -->
+    <script>
+        async function solve() {
+            const puzzle = document.getElementById("puzzle").value.trim();
+            if (!puzzle) {
+                alert("Please enter a puzzle!");
+                return;
+            }
+
+            document.getElementById("loader").classList.remove("hidden");
+            document.getElementById("output").classList.add("hidden");
+
+            try {
+                const response = await fetch("/api/solve", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ puzzle }),
+                });
+
+                const data = await response.json();
+
+                document.getElementById("loader").classList.add("hidden");
+                document.getElementById("output").classList.remove("hidden");
+
+                document.getElementById("reasoning").textContent = data.reasoning;
+                document.getElementById("checking").textContent = data.checking;
+                document.getElementById("finalAnswer").textContent = data.final_answer;
+                document.getElementById("explanation").textContent = data.explanation;
+
+            } catch (error) {
+                alert("Error: " + error);
+            }
+        }
+
+        document.getElementById("solveBtn").addEventListener("click", solve);
+    </script>
+
+
+    <!-- PARTICLE ENGINE -->
+    <script>
+        const canvas = document.getElementById("particleCanvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+
+        for (let i = 0; i < 80; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 3 + 1,
+                speedX: Math.random() * 1 - 0.5,
+                speedY: Math.random() * 1 - 0.5,
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+                ctx.fillStyle = "rgba(0, 200, 255, 0.7)";
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+    </script>
+
+</body>
+</html>

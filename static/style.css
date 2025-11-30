@@ -1,0 +1,145 @@
+/* GLOBAL */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: #02060f;
+    font-family: "Segoe UI", sans-serif;
+    color: #d7e9ff;
+}
+
+/* GRID HOLOGRAM BACKGROUND */
+.grid-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+        linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+}
+
+/* PARTICLES CANVAS */
+#particleCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle at center, #06121f, #02060f);
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    color: #7dd3fc;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.nav-title span {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.nav-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+/* CARD STYLE */
+.card {
+    background: rgba(10, 20, 35, 0.65);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 200, 255, 0.2);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(0, 200, 255, 0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0 35px rgba(0, 200, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    height: 160px;
+    padding: 15px;
+    font-size: 17px;
+    border-radius: 12px;
+    background: #0b1523;
+    color: #d1e7ff;
+    border: 1px solid #124b68;
+    outline: none;
+    resize: vertical;
+}
+
+textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #0284c7, #0ea5e9);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0,200,255,0.25);
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0,200,255,0.35);
+}
+
+/* LOADER */
+.loader {
+    text-align: center;
+    padding-top: 10px;
+    font-size: 1rem;
+    color: #38bdf8;
+}
+
+.hidden { display: none; }
+
+/* OUTPUT TEXT */
+pre {
+    white-space: pre-wrap;
+    color: #bfe8ff;
+    font-size: 1rem;
+}
+
+/* FINAL ANSWER */
+.final-answer-box p {
+    color: #7df9ff;
+    font-size: 2rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    opacity: 0.6;
+}
